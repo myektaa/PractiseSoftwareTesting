@@ -1,0 +1,18 @@
+{
+  "emailInput": {
+    "type": "css",
+    "value": "[data-test='email']"
+  },
+  "passwordInput": {
+    "type": "css",
+    "value": "[data-test='password']"
+  },
+  "loginButton": {
+    "type": "css",
+    "value": "[data-test='login-submit']"
+  },
+  "pageTitle": {
+    "type": "css",
+    "value": "[data-test='page-title']"
+  }
+}
