@@ -20,6 +20,11 @@ public class LoginPage extends BasePage {
         type(LocatorManager.getLocator(PAGE, "passwordInput"), password);
     }
 
+    public void enterCredentials(String email, String password) {
+        enterEmail(email);
+        enterPassword(password);
+    }
+
     public void clickLoginButton() {
         click(LocatorManager.getLocator(PAGE, "loginButton"));
     }
@@ -37,5 +42,9 @@ public class LoginPage extends BasePage {
         WaitUtils.waitForText(LocatorManager.getLocator(PAGE, "pageTitle"), "My account");
 
         return getText(LocatorManager.getLocator(PAGE, "pageTitle")).equalsIgnoreCase("My account");
+    }
+
+    public void enterInvalidEmail(){
+
     }
 }

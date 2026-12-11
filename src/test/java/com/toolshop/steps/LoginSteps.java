@@ -3,6 +3,7 @@ package com.toolshop.steps;
 import com.thoughtworks.gauge.Step;
 import com.toolshop.core.ConfigManager;
 import com.toolshop.pages.LoginPage;
+import com.toolshop.core.TestDataManager;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -15,11 +16,13 @@ public class LoginSteps {
         loginPage.openLoginPage();
     }
 
-    @Step("Enter valid credentials")
-    public void enterValidCredentials() {
-        loginPage.enterEmail(ConfigManager.get("valid_email"));
+    @Step("Enter credentials of <userType>")
+    public void enterCredentials(String userType) {
+        String email = TestDataManager.getUserData(userType, "email");
 
-        loginPage.enterPassword(ConfigManager.get("valid_password"));
+        String password = TestDataManager.getUserData(userType, "password");
+
+        loginPage.enterCredentials(email, password);
     }
 
     @Step("Click the login button")

@@ -5,6 +5,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.util.Locale;
+import java.util.HashMap;
+import java.util.Map;
 
 public final class DriverFactory {
 
@@ -26,6 +28,14 @@ public final class DriverFactory {
     private static WebDriver createChromeDriver(boolean headless) {
 
         ChromeOptions options = new ChromeOptions();
+
+        String language = ConfigManager.get("browser_language");
+
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("intl.accept_languages", language);
+
+        options.setExperimentalOption("prefs", prefs);
+        options.addArguments("--lang=" + language);
 
         if (headless) {
             options.addArguments("--headless=new");
